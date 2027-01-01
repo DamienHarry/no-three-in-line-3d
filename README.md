@@ -2,11 +2,27 @@
 
 [中文导读](README.zh-CN.md) · [Construction](construction.md) · [Refinement](refinement.md) · [Comparison](comparison.md) · [Certificate archive](certificates.zip)
 
+**[Read the English preprint](paper.pdf)** · [LaTeX](paper.tex) · [Verification scripts and outputs](ESM_1.zip)
+
 **How many lattice points fit inside an $n \times n \times n$ cube if every straight line can contain at most two of them?** Let $M(n)$ denote the maximum. The lines may have any direction and the three points need not be equally spaced.
 
 The construction starts with a surface containing 42 points for $p=7$. Each panel below shows one horizontal slice. A point in one panel can align with points in other panels, so every triple must be tested in three dimensions.
 
 ![Seven slices containing six points each for the surface 2xy−xz−yz = 2 modulo 7.](slices.svg)
+
+## The seven-page proof
+
+[A reflection construction for the three-dimensional no-three-in-line problem](paper.pdf) gives a hand proof of $\liminf_{n\to\infty} M(n)/n^2\ge 23423/21600$. The key step is on shared deletions in §4. Three diagonals can sometimes be completed by deleting the same point, for a net gain of two. The stronger F07 estimates below belong to the separate computational study.
+
+To check the paper with Python 3.10 or later, run these commands in the repository root. They use the standard library alone.
+
+~~~sh
+python3 -m zipfile -e ESM_1.zip reflection
+python3 -ISB reflection/check_bound.py
+python3 -ISB reflection/check_lifts.py
+~~~
+
+The first script checks the corner table and recovers the exact gain $1310/27$ and the bound $23423/21600$. The second checks 48 finite examples. It tests all primitive directions in the 15 smallest cases and uses the geometric reduction in the other 33. The archive includes both reference outputs. The asymptotic argument is in the paper.
 
 ## How reflection buys extra points
 
@@ -41,7 +57,7 @@ $$
 
 The increase of about $0.0061608$ is relative to the specific public version above. Optimality, priority and the existence of a limit remain open here. The [comparison](comparison.md) also derives an application to straight-line drawings of complete graphs, allowing edge crossings.
 
-## Reproduce the checks
+## Reproduce the original certificate study
 
 Run from this repository with **Python 3.10+**. The last two commands also use **Node.js 20+**. No external packages or network access are needed.
 
@@ -55,7 +71,7 @@ python3 -ISB check.py --rebuild
 - **Default** checks the F06 and F07 tables and rational volumes, then tests 96 parameter choices per version. See [§6.1 of the refinement](refinement.md) for a boundary case at $p=379$.
 - **Rebuild** additionally reruns both original appendices and compares the regenerated tables and trees after decompression.
 
-[The checker](check.py) verifies the archive digest and the internal manifest before running the original scripts in a temporary directory. [SHA256SUMS](SHA256SUMS) covers the files in this repository. The detailed proofs and verification notes are in Chinese. The computations check finite parts of the argument. The passage to all sufficiently large sides still requires mathematical review.
+[The checker](check.py) verifies the archive digest and the internal manifest before running the original scripts in a temporary directory. [SHA256SUMS](SHA256SUMS) covers the files in this repository. The original longer proofs and verification notes are in Chinese. The computations check finite parts of the argument. The passage to all sufficiently large sides still requires mathematical review.
 
 ## Citation and correspondence
 
@@ -63,4 +79,4 @@ Use [CITATION.cff](CITATION.cff) to cite this version. Corrections are welcome v
 
 **Qizheng Duan** · [ORCID 0009-0000-9292-3790](https://orcid.org/0009-0000-9292-3790) · [damienduan888@gmail.com](mailto:damienduan888@gmail.com) · [Alternate · 13991239918@163.com](mailto:13991239918@163.com)
 
-GPT-6.3 Astra was used in the research. OpenAI Codex assisted with reference checks, verification runs and release preparation. The manuscripts and internal checks have not undergone external peer review.
+OpenAI GPT-6.3 Astra assisted with a small portion of the derivations. OpenAI Codex prepared the English exposition from the Chinese proof, reorganized the volume estimates, checked references, adapted the rational checker, wrote the finite example script and ran both checks. This is an unrefereed preprint.

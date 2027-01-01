@@ -6,12 +6,22 @@ authors:
     given-names: Qizheng
     orcid: "https://orcid.org/0009-0000-9292-3790"
     email: "damienduan888@gmail.com"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2027-01-01"
 repository-code: "https://github.com/DamienHarry/no-three-in-line-3d"
-url: "https://github.com/DamienHarry/no-three-in-line-3d"
+url: "https://github.com/DamienHarry/no-three-in-line-3d/tree/v1.1.0"
 keywords:
   - discrete geometry
   - no three in line
   - integer lattice
   - computer-assisted proof
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Duan
+      given-names: Qizheng
+      orcid: "https://orcid.org/0009-0000-9292-3790"
+  title: "A reflection construction for the three-dimensional no-three-in-line problem"
+  year: 2027
+  url: "https://github.com/DamienHarry/no-three-in-line-3d/blob/v1.1.0/paper.pdf"
+  notes: "Author preprint with verification materials in the v1.1.0 release."

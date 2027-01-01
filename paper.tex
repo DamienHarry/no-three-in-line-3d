@@ -1,0 +1,524 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,geometry,xcolor,fancyhdr,microtype}
+\usepackage[hypertexnames=false]{hyperref}
+\geometry{left=27mm,right=27mm,top=26mm,bottom=27mm,headheight=14pt,headsep=9mm,footskip=14mm}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{accent}{HTML}{14645C}
+\definecolor{soft}{HTML}{4A606C}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,
+pdftitle={A reflection construction for the three-dimensional no-three-in-line problem},
+pdfauthor={Qizheng Duan}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.8pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\renewcommand{\arraystretch}{1.14}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{soft}INTEGER CUBES}
+\fancyhead[R]{\small\sffamily\color{soft}\nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily\color{soft}Qizheng Duan}
+\fancyfoot[R]{\small\bfseries\sffamily\color{ink}\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\sffamily\color{soft}Qizheng Duan}
+\fancyfoot[R]{\small\bfseries\sffamily\color{ink}\thepage}}
+\newtheoremstyle{pfplain}{8pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{0.5em}{}
+\theoremstyle{pfplain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\title{A reflection construction for the three-dimensional no-three-in-line problem}
+\author{Qizheng Duan}
+\date{}
+\begin{document}
+\thispagestyle{first}
+\noindent{\sffamily\bfseries\fontsize{20}{24}\selectfont\color{ink}
+A reflection construction for the\\three-dimensional no-three-in-line problem\par}
+\vspace{8pt}
+\noindent{\sffamily\bfseries\large\color{ink}Qizheng Duan}\hfill
+{\sffamily\footnotesize\href{https://orcid.org/0009-0000-9292-3790}{ORCID 0009-0000-9292-3790}}\par
+{\small\noindent School of Future Technology, University of Science and Technology of China\\
+No.~96 Jinzhai Road, Baohe District, Hefei, Anhui 230026, China\\
+Correspondence: \href{mailto:duanqizheng@mail.ustc.edu.cn}{\texttt{duanqizheng@mail.ustc.edu.cn}}\par}
+\vspace{1pt}\noindent{\color{accent}\rule{\linewidth}{0.55pt}}\par\vspace{4pt}
+\begingroup\small
+\noindent\textbf{Abstract.}
+Let \(M(n)\) be the largest number of points in the integer cube of side
+\(n\) with no three on a real line. We give a construction proving that
+the lower limit of \(M(n)/n^2\) is at least \(23423/21600\). The starting
+point is a quadric over a prime field with no affine lines. We lift its
+points to a box whose side is about five quarters of the prime. A pair
+of lifts of the same residue restricts the possible third point to a
+second residue determined by a reflection. Several pairs can exclude
+the same physical point. Counting that deletion only once makes it
+possible to keep all the pairs at a net gain. We evaluate a lower bound
+for this gain by elementary volume calculations. An eight-column table
+handles the residues that have eight lifts. A shorter calculation already
+gives \(2599/2400\). Both bounds hold along the full sequence of side
+lengths and require no computer enumeration.\par
+\medskip
+\noindent\textbf{2020 Mathematics Subject Classification.} Primary 52C10, Secondary 52C07.\par
+\noindent\textbf{Keywords.} No-three-in-line problem, integer grids, discrete geometry, finite fields.\par
+\endgroup
+\section{A gain from shared deletions}
+Write \(M(n)\) for the maximum size of a subset of \(\{0,\ldots,n-1\}^3\)
+with no three distinct points collinear over the reals. Spacings along a
+line are arbitrary. P\'or and Wood \cite{PW} gave the asymptotic lower
+bound \((1-o(1))n^2\). Counting points on the vertical lines gives
+\(M(n)\le 2n^2\). A subsequent construction of Rasmussen \cite{R} gives
+the lower bound \(113035/104544\) for the normalized lower limit. We
+use this specific version as a comparison.
+
+\begin{theorem}\label{thm}
+\(\displaystyle \liminf_{n\to\infty} M(n)/n^2\ge 23423/21600
+=1.084398148\ldots\).
+\end{theorem}
+
+The difference from the comparison value is \(2077/653400\).
+We use the line-free surface of Usta \cite{U} in the coordinates of
+\textit{CubeDensity} \cite{C}, as in \cite{R}. The choice of lifts is
+the point of the argument. For example, if three different diagonals
+can be completed by removing the same point, their completion gains
+two points. The diagonal tests below act on actual points, since
+different lifts of a residue need not block the same line.
+
+\section{The surface and its lifts}
+For a large odd prime \(p\), choose \(c\) with \(-c\) a nonsquare in
+\(\mathbb F_p\). Put
+\[
+ Q(x,y,z)=2xy-xz-yz,\qquad S=\{(x,y,z)\in\mathbb F_p^3: Q(x,y,z)=2c\}.
+\]
+At a fixed \(z\) the equation reads
+\((x-z/2)(y-z/2)=c+z^2/4\ne0\). Thus \(|S|=p(p-1)\), and no line
+of constant height lies on \(S\). On a line of varying height, \(x\)
+and \(y\) are affine in \(z\). If the line were contained in \(S\),
+the last identity would factor an irreducible quadratic as a product
+of two affine polynomials. Consequently every line meets \(S\) in at
+most two points.
+
+Use the shifted lattice
+\(\mathbb Z\times(\mathbb Z+\tfrac12)\times(\mathbb Z+\tfrac12)\)
+in \([-p/8,9p/8]^3\), reducing half-integers modulo \(p\) by the
+inverse of 2. Each coordinate set can be translated into an integer
+interval of length \(5p/4+O(1)\). For the rest of the construction
+scale the real coordinates by \(8/p\). Our period is 8 and the box is
+\([-1,9]^3\). Use representatives in \([-4,4)\), and write
+\[
+ \mathcal L=(-1,1),\qquad \mathcal H=(-4,-1)\cup(1,4).
+\]
+A coordinate \(t\in\mathcal L\) has the two lifts \(t,t+8\), with bits 0
+and 1 respectively. A coordinate in \(\mathcal H\) has just one lift,
+in \((1,7)\). A residue with \(j\) coordinates in \(\mathcal L\) has
+\(2^j\) lifts. We call these \(j\) coordinates low.
+
+\par\medskip\noindent{\bfseries\color{ink}Counting residues.}\enspace{}
+A fixed polyhedral region of volume \(V\) in a period box contains
+\(Vp^2/512+o(p^2)\) points of \(S\), uniformly in the choice of \(c\).
+Indeed, the symmetric matrix of \(Q\) has determinant \(1/2\).
+For \(a\ne0\) the complete additive character sum for \(aQ\) plus a
+linear term has modulus \(p^{3/2}\). Squaring its modulus and summing
+first in the initial point for each displacement leaves only the
+zero displacement, by nonsingularity. Expanding the indicator of
+\(Q=2c\) in additive characters now bounds every nonzero Fourier
+coefficient of the unnormalized surface measure by \(p^{3/2}\).
+For one interval the sum of absolute values of its normalized Fourier
+coefficients is \(O(\log p)\), by the geometric series formula. The
+offset by a half-integer changes only phases for a fixed interval of
+indices. A box therefore has error \(O(p^{3/2}\log^3p)\) relative to
+the density \(|S|/p^3\), up to the rounding of its sides. Approximation
+by finite unions of boxes gives the asserted formula.
+
+All tests below are piecewise affine with finitely many pieces.
+We omit boundary equalities and, when needed, their finitely many
+preimages under the maps used in the tests. These sets have zero
+volume. The counting formula makes the cost \(o(p^2)\). In
+particular all decisions can be made on open regions, and points at
+any exceptional residue can be discarded.
+
+\par\medskip\noindent{\bfseries\color{ink}Reduction to pairs in one fibre.}\enspace{}
+The primitive integral direction of a real line through lattice
+points is nonzero modulo \(p\). Three collinear points would have
+at most two residues in \(S\). They cannot all have the same residue,
+since a line varying in a coordinate would require three different
+lifts there. The repeated pair has unscaled difference \(pd\) for
+some \(d\in\{-1,0,1\}^3\setminus\{0\}\). For an axis or the direction
+\((1,1,1)\), \(Q(d)=0\). The restriction along the line is then at most
+linear and cannot vanish identically after subtracting \(2c\).
+There is no second residue. We will never use a pair along a body
+diagonal with mixed signs. It remains to check face diagonals.
+
+\section{Reflections and the selection rule}
+For a face diagonal fixing coordinate \(i\), write \(P_i\) for the
+second intersection when the two varying coordinates change in the
+same direction and \(D_i\) when they change in opposite directions.
+At a tangency the map fixes the residue. Expanding \(Q(r+td)=Q(r)\)
+gives the following involutions in scaled representatives modulo 8.
+\[
+\begin{array}{ll}
+P_x=(x,x-z,x-y), & D_x=(x,z-3x,y+3x),\\
+P_y=(y-z,y,y-x), & D_y=(z-3y,y,x+3y),\\
+P_z=(z-y,z-x,z), & D_z=(y+4,x-4,z).
+\end{array}
+\]
+The last involution swaps the field coordinates \(x,y\). Exchanging
+integer and half-integer representatives requires a shift by \(p/2\)
+before scaling, which accounts for the 4.
+
+A square of lifts has a positive diagonal \(00,11\) and a negative
+diagonal \(01,10\). The positive line has fixed difference of the
+two moving coordinates and the negative line has fixed sum. If the
+low representatives are \(b,d\), these invariants are \(b-d\) and
+\(8+b+d\) respectively. They lie in \((-2,2)\) and \((6,10)\).
+The fixed coordinate must agree as a real number as well.
+
+\subsection{Zero, one or two low coordinates}
+Initially take every lift of a residue with at most one low
+coordinate. In a square with two low coordinates take one endpoint
+of each diagonal. For the positive diagonal take \(11\) if the fixed
+high representative is positive, and \(00\) otherwise. Either
+endpoint of the negative diagonal will do.
+
+If completing a diagonal would meet a lift of a different residue
+with at most one low coordinate, let the diagonal request removal of
+that point. Such a point is unique when it exists. The reflection
+fixes the second residue, and a high moving coordinate has only one
+lift, fixing the other moving coordinate on the real line. If a
+point receives \(m\ge2\) requests, delete it and complete every
+requesting diagonal. Leave all other diagonals as they were.
+This gains \((m-1)_+=\max(m-1,0)\) at each target. Distinct
+diagonals in the same square have disjoint endpoints.
+
+A completed diagonal now has no third selected point on its line.
+In particular, a diagonal with another two-low residue as its
+reflection cannot have been completed. The fixed coordinate is high,
+so a three-low residue cannot be on this line. A pair in a fibre
+with only one low coordinate has axis direction. These observations
+settle all repeated pairs outside the three-low fibres.
+
+\subsection{Three low coordinates}
+Write \(s_i=e_i\), \(t_i=\mathbf 1-e_i\) for corners of the unit cube of
+bits, where \(\mathbf 1=111\) and \(\mathbf 0=000\). Call a pair of coordinates
+far when their distance exceeds 1. There are zero, one or two far
+pairs. The respective volumes in \((-1,1)^3\) are \(4,2,2\).
+For zero far pairs integrate over the minimum to get
+\(3\int_{-1}^1\min(1,1-x)^2\,dx=4\). For two far pairs choose
+the isolated extreme and its sign, obtaining
+\(6\int_0^1 a^2\,da=2\).
+
+\par\medskip\noindent{\bfseries\color{ink}One far pair.}\enspace{}
+Denote the three coordinate values in decreasing order by \(a,d,b\).
+Subscripts on corners or reflections indicate the corresponding axes.
+Take
+\[
+                         \mathbf 0,\quad\mathbf 1,\quad t_a,\quad s_b .
+\]
+Apart from safe directions the only pairs are the positive diagonals
+fixing \(a\) at bit 0 and \(b\) at bit 1. In the coordinate order
+\((a,d,b)\), the first reflects to \((a,a-b,a-d)\), a two-low
+residue. An obstructing lift must use \(a\) at bit 0, and the
+difference on the line forces \(a-d\) at bit 0 as well, since
+\((a-b)-(a-d)=d-b\). Its \(00\) corner is absent. Indeed, the high
+representative \(a-b\) is positive, and reflecting positively about
+this fixed high coordinate gives \((d-b,a-b,-b)\), again two-low.
+The positive diagonal was therefore never completed. Negating the
+coordinates and interchanging all bits proves the other assertion.
+On actual lifts this symmetry is the map \(r\mapsto8\mathbf 1-r\).
+
+\par\medskip\noindent{\bfseries\color{ink}Two far pairs.}\enspace{}
+Suppose \(a\) is the isolated maximum, with \(a-b,a-d>1\), and
+choose \(\mathbf 0,\mathbf 1,t_a\). The only unsafe pair reflects to a point
+with the \(a\)-coordinate at bit 0 and both other coordinates in
+\((1,1+a)\). In general a point \((a,h,k)\) with
+\(0<a<1\) and \(1<h,k<1+a\) receives two positive requests.
+Fixing \(h\), the other two reflected coordinates are \(h-k,h-a\),
+both in \((-1,1)\), and their difference gives the required real
+line. Fixing \(k\) gives a second request in the same way. This
+point has therefore been deleted. Use the reflected choice for an
+isolated minimum.
+
+\par\medskip\noindent{\bfseries\color{ink}No far pair.}\enspace{}
+Set
+\[
+ u=(y+z-x)/2,\quad v=(x+z-y)/2,\quad w=(x+y-z)/2 .
+\]
+Then \((x,y,z)=(v+w,u+w,u+v)\). The three positive reflections
+change just the signs of \(u,v,w\), respectively. The present
+region is given by
+\[
+ |u|+|v|<1,\qquad |u|+|w|<1,\qquad |v|+|w|<1.
+\]
+Indeed each pairwise sum and difference has modulus less than 1.
+All eight sign patterns have equal volume. Index them by
+\(q={\bf1}_{u>0}+2{\bf1}_{v>0}+4{\bf1}_{w>0}\).
+Choose \(t_i,s_j\) using the first two rows of the table. A 1 in
+each of the last two rows includes the indicated additional corner.
+\[
+\begin{array}{c|cccccccc}
+q &0&1&2&3&4&5&6&7\\ \hline
+i & z&y&x&z&y&x&z&x\\
+j & y&z&z&x&x&y&x&z\\
+\mathbf 0 &1&1&1&0&0&1&0&1\\
+\mathbf 1 &1&1&0&1&1&0&1&0
+\end{array}
+\]
+Every column has \(i\ne j\), so \(t_i,s_j\) are adjacent. No
+negative diagonal or mixed body diagonal occurs. For each axis
+\(k\), compare columns that differ by the corresponding sign bit.
+In the two columns together at most two of the corners labelled
+\(\mathbf 0,t_k\) are selected, and the same holds for \(\mathbf 1,s_k\).
+For clarity, summing these two counts separately over each
+column pair gives the following direct check. Pairs are ordered
+by the smaller column index.
+\[
+ \begin{array}{c|cccc}
+ k&\multicolumn{4}{c}{(\text{bit 0 count},\,\text{bit 1 count})}\\\hline
+x&(2,2)&(2,2)&(2,2)&(2,2)\\
+y&(2,2)&(2,2)&(1,2)&(2,1)\\
+z&(2,2)&(2,2)&(2,2)&(2,2)\\
+ \end{array}
+\]
+These tests suffice because a positive diagonal fixes the bit of
+coordinate \(k\) and a reflected point on its line must be one of
+those same two corner types in the neighbouring column. The eight
+columns select 26 points in total. The average multiplicity over
+all three-low residues is consequently
+\[
+ \mu=\tfrac12\cdot\tfrac{26}8+\tfrac14\cdot4+\tfrac14\cdot3=\tfrac{27}8 .
+\]
+
+\section{Counting shared deletions}
+Let \(G\) be the integral of \((m-1)_+\) over actual targets, so a
+one-low residue contributes separately for its two lifts. Residues
+with zero, one and two low coordinates have volumes \(216,216,72\)
+and initial multiplicities \(1,2,2\). We have constructed
+\[
+                 \frac{792+8\mu+G}{512}\,p^2+o(p^2)
+\]
+points. The prime number theorem allows a choice of
+\(p\le4(n-2)/5\) with \(p\sim4n/5\), so that the shifted box fits in
+the required integer cube for every sufficiently large \(n\).
+It follows that
+\begin{equation}\label{main}
+ \liminf_{n\to\infty}\frac{M(n)}{n^2}\ \ge\ \frac{792+8\mu+G}{800}.
+\end{equation}
+
+\subsection{The first bound}
+For targets with no low coordinate subtract 4 from each actual
+coordinate, writing \(x,y,z\in(-3,3)\). Let \(\lVert t\rVert_8\) denote
+the distance to \(8\mathbb Z\). A positive request \(A_i\) occurs
+when coordinate \(i\) differs by less than 1 from both others.
+The three negative request events, in the same order as \(D_x,D_y,D_z\),
+are
+\[
+\begin{array}{lcl}
+ X&:&\lVert z-3x\rVert_8<1,\quad\lVert y+3x\rVert_8<1,\\
+ Y&:&\lVert z-3y\rVert_8<1,\quad\lVert x+3y\rVert_8<1,\\
+ Z&:&|x|<1,\quad |y|<1.
+\end{array}
+\]
+For example \(D_x\) applied before recentering gives \(z-3x-8\)
+and \(y+3x+16\) in the moving coordinates. These tests for reflected
+low coordinates suffice on the actual lines. The unshifted difference
+at a target lies in \((-6,6)\), and the sum lies in \((2,14)\).
+Neither can differ by a nonzero multiple of 8 from its required
+value in \((-2,2)\) or \((6,10)\), respectively.
+
+Count the positive requests first and then \(Z,X,Y\), in that order.
+Adding an event increases the gain by one exactly where a previous
+event has already occurred. Two positive events force all three.
+The range is then less than 1, of volume \(3\cdot6-2=16\), giving
+gain 32. Inside \(Z\) set \(t=|x-y|\). For \(t<1\) the allowed
+\(z\) for a positive event form the union of two intervals of total
+length \(2+t\). For \(t>1\) only their intersection contributes,
+of length \(2-t\). Thus \(Z\) adds
+\[
+ 2\int_0^1(2-t)(2+t)\,dt+2\int_1^2(2-t)^2\,dt=8.
+\]
+On \(X\cap Z\), fixing \(x\) gives \(y\)-length
+\((2-3|x|)_+\), and \(z\)-length 2 whenever this is positive.
+This contributes \(8/3\), as does \(Y\cap Z\). Their overlap is
+counted in both increments because \(Z\) has already occurred.
+
+For one-low targets the two positive requests in the isolated
+extreme case contribute \(6\int_0^1 a^2\,da=2\), including the
+opposite lifts. Hence \(G\ge 32+8+16/3+2=142/3\). With
+\(\mu=27/8\), equation~\eqref{main} already gives \(2599/2400\).
+
+\subsection{Three additional contributions}
+We need only lower bounds, so it suffices to exhibit additional
+regions and to verify that each is chargeable at the indicated
+step. Put \(A=A_x\cup A_y\cup A_z\).
+
+\par\medskip\noindent{\bfseries\color{ink}A positive and a negative request outside \(Z\).}\enspace{}
+Take
+\[
+ 0<x<1/3,\quad 3x-1<z<0,\quad
+                   \max(z-1,-1-3x)<y<-1 .
+\]
+Then \(X\) and \(A_z\) occur while \(Z\) does not. Indeed
+\(x-z<1\), \(z-y<1\), \(-1<z-3x<0\), and \(-1<y+3x<0\).
+Including the simultaneous negatives of these coordinates gives
+the additional volume
+\[
+ 2\int_0^{1/3}\int_0^{1-3x}\min(t,3x)\,dt\,dx=\frac1{18}
+\]
+for the \(X\) increment. Interchanging \(x,y\) gives the same
+amount for \(Y\). The latter region has \(|x|>1, |y|<1\).
+
+\par\medskip\noindent{\bfseries\color{ink}Two negative requests.}\enspace{}
+For an additional \(Y\) increment inside \(X\) use
+\[
+ 3x+y=8m+s+t,\qquad x+3y=8n+s-t,\qquad |s|+|t|<1.
+\]
+In particular \(x=3m-n+s/4+t/2\), \(y=3n-m+s/4-t/2\) and
+\(dx\,dy=\tfrac14\,ds\,dt\). We retain two families of cells.
+They are disjoint since \(m,n\) are determined by \(x,y\).
+We verify below that they lie outside \(A\cup Z\), so the
+\(Y\) increments in them have not yet been counted.
+
+For \(m=n=1\), \(x,y>3/2\), and the common \(z\)-interval below
+lies below \(-1/4\). Thus \(Z\) and all positive requests are excluded.
+The intervals of radius 1 for \(z\) can be centred
+at \(-2+3s/4\pm3t/2\). When \(0\le t<2/3\) the overlap has
+length \(2-3t\) before clipping to \((-3,3)\). At the lower boundary
+subtract \((-3s/4-3t/2)_+\). The upper endpoint is below 3.
+The subtracted part occurs for \(0\le t<1/3\) and \(t-1<s<-2t\).
+Exchange \(x,y\) and negate all coordinates to include both signs of
+\(t\) and the cell \(m=n=-1\). These factors cancel the Jacobian.
+The resulting volume is
+\[
+ \int_0^{2/3}2(1-t)(2-3t)\,dt
+             -\int_0^{1/3}\frac38(1-3t)^2\,dt=\frac{215}{216}.
+\]
+For \(m=1,n=0\), restrict to \(t=-q\), \(2/3<q<1\).
+Then \(x=3+s/4-q/2\) and \(y=-1+s/4+q/2\).
+Here \(1<x<3\) and \(x-y=4-q>3\), excluding \(Z\) and \(A\).
+Take centres \(1+3s/4-3q/2\) and \(-3+3s/4+3q/2\).
+Their intersection has length \(3q-2\) without clipping.
+Using the four images under exchange and simultaneous negation gives
+\[
+                   \int_{2/3}^1 2(1-q)(3q-2)\,dq=\frac1{27}.
+\]
+The new \(Y\) increment is at least \(223/216\).
+
+\par\medskip\noindent{\bfseries\color{ink}One low coordinate and two negative requests.}\enspace{}
+Return to actual coordinates. Take the lift \(z+8\) with \(-1<z<1\),
+and set \(x=2+s,\ y=2+t\) with \(s,t>0\),
+\(3s+t<1,\ s+3t<1\). Restrict further to
+\(-1<z<-1+3\min(s,t)\).
+For \(D_x\) the two reflected low coordinates are
+\(z-3x+8,\ y+3x-8\). They lie in \((-1,1)\) and their sum is
+\(z+y\), as required for a negative diagonal to hit \(z+8,y\).
+The \(D_y\) request follows on exchanging \(x,y\). The prior
+positive contribution for this upper lift used high coordinates
+near 7, so this is new. The volume for the upper lift is
+\[
+ 2\int_0^{1/4}3t\left(\frac{1-t}{3}-t\right)dt=\frac1{48}.
+\]
+Reflection in the centre of the box gives the same volume at the
+lower lift. Combining the three contributions gives
+\[
+ G\ge\frac{142}{3}+\frac19+\frac{223}{216}+\frac1{24}
+ =\frac{1310}{27}.
+\]
+Equation~\eqref{main} yields
+\[
+ \frac{792+27+1310/27}{800}=\frac{23423}{21600},
+\]
+which proves Theorem~\ref{thm}.
+
+\section{Checks and scope}
+The calculation has a short independent check. Let \(B_j\) be the
+sum of intersection volumes over all \(j\)-subsets of the six
+directions, counting actual lifts separately. The identity
+\((m-1)_+=\sum_{j=2}^m(-1)^j\binom{m}{j}\) gives the gain.
+The optional script \texttt{check\_bound.py} enumerates the relevant
+intersections of half-spaces and evaluates volumes as rational numbers.
+For the all-high region it gives
+\[
+ (B_2,B_3,B_4,B_5,B_6)
+ =\left(\tfrac{17411}{216},\tfrac{25621}{540},\tfrac{773}{45},
+          \tfrac{235}{54},\tfrac{53}{108}\right).
+\]
+For each of the two lifts with only \(x\) or only \(y\) low the
+gain is \(1/3\). With only \(z\) low it is \(17/48\) for each lift.
+The script also checks the corner table. These finite checks are
+optional and are not used in the asymptotic proof.
+
+\par\medskip\noindent{\bfseries\color{ink}Finite examples.}\enspace{}
+The second script, \texttt{check\_lifts.py}, constructs the point sets
+directly. It uses doubled integer coordinates and finds the possible
+blockers by matching lines, independently of the reflection formulas.
+For example, for \(p=7,c=1\) it gives 70 points in a cube of side 9.
+For \(p=127,c=60\) it gives 27,052 points in a cube of side 159.
+The script checks 48 choices of \((p,c)\), three for each of 16 primes.
+It groups points by the cross product with each of the 13 possible
+directions of a repeated pair, up to sign. For the 15 cases with
+\(p\le19\), it also compares every primitive direction from each point
+with those to the remaining points. These examples test the selection
+rule and give no claim of optimality for a particular side length.
+
+\par\medskip\noindent{\bfseries\color{ink}Scope.}\enspace{}
+The author's public research notes \cite{D} contain the construction
+above and further computer-assisted variants. The strongest reported
+value there, approximately \(1.0873801956\), depends on extra tables
+and an overlap correction. The theorem here is confined to the
+hand calculation. It leaves open both the optimal constant and the
+existence of the limit.
+
+\section*{Statements and Declarations}
+\par\medskip\noindent{\bfseries\color{ink}Funding.}\enspace{}
+The author received no funding for this research.
+
+\par\medskip\noindent{\bfseries\color{ink}Competing interests.}\enspace{}
+The author has no competing interests to declare.
+
+\par\medskip\noindent{\bfseries\color{ink}Data availability.}\enspace{}
+The original construction is available in \cite{D}. The verification
+programs and their outputs are supplied in Online Resource~1.
+
+\par\medskip\noindent{\bfseries\color{ink}Online Resource 1.}\enspace{}
+Exact rational volume calculations, the corner table check and 48 finite
+examples of the reflection construction (\texttt{ESM\_1.zip}).
+The scripts use only the Python standard library.
+Run \texttt{python -ISB check\_bound.py} and
+\texttt{python -ISB check\_lifts.py} with Python 3.10 or newer.
+
+\par\medskip\noindent{\bfseries\color{ink}Use of artificial intelligence.}\enspace{}
+OpenAI GPT-6.3 Astra assisted with a small portion of the derivations.
+OpenAI Codex prepared this English exposition from the original
+Chinese proof, reorganized the volume estimates, and assisted with reference checks.
+It adapted the rational volume checker, wrote the independent
+finite example script and ran both programs.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}\markboth{References}{References}
+\bibitem{PW} A.~P\'or and D.~R.~Wood.
+\href{https://doi.org/10.1007/s00453-006-0158-9}{No-three-in-line-in-3D}.
+\emph{Algorithmica} 47 (2007), 481--488.
+\bibitem{U} U.~K.~Usta.
+\href{https://github.com/umitkaanusta/no-three-in-cube/blob/b4c494acd79c509dd2a609fa3306aeddcf0b7a1f/learnings/latin/main.tex}{Partial Latin squares with no three collinear points}.
+Public manuscript, revision \texttt{b4c494a}.
+\bibitem{C} 00sodj.
+\href{https://github.com/00sodj/no-three-in-line-3d-lean/tree/f182762ef1ba942775bd124080d81f0613e5e878/CubeDensity}{CubeDensity}.
+Public repository, revision \texttt{f182762}, cited in \cite{R}.
+\bibitem{R} K.-M.~Rasmussen.
+\href{https://github.com/knutimon/no-three-in-line-cubes/blob/75af3cc30574cc8325cb89a1dbc0e050eb15872d/asymptotic/cells/PROOF.md}{No-three-in-line cubes, cell construction}.
+Research note, \href{https://github.com/knutimon/no-three-in-line-cubes/releases/tag/cells-v1.0.1}{\texttt{cells-v1.0.1}}, 29 December 2026, Section~5.
+\bibitem{D} Q.~Duan.
+\href{https://github.com/DamienHarry/no-three-in-line-3d/tree/v1.0.0}{No three in line in the integer cube}.
+Research notes and verification code, version 1.0.0, 2027.
+See \href{https://github.com/DamienHarry/no-three-in-line-3d/blob/v1.0.0/construction.md}{Sections~1--5 of the construction} (in Chinese) and the
+\href{https://github.com/DamienHarry/no-three-in-line-3d/blob/v1.0.0/refinement.md}{separate refinement}.
+\end{thebibliography}
+\endgroup
+\end{document}
