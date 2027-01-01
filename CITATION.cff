@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Cite the research artifact and version used. The accompanying manuscript has not been peer reviewed."
+title: "No three in line in the integer cube: a reflected corner construction"
+authors:
+  - family-names: Duan
+    given-names: Qizheng
+    orcid: "https://orcid.org/0009-0000-9292-3790"
+    email: "damienduan888@gmail.com"
+version: "1.0.0"
+date-released: "2027-01-01"
+repository-code: "https://github.com/DamienHarry/no-three-in-line-3d"
+url: "https://github.com/DamienHarry/no-three-in-line-3d"
+keywords:
+  - discrete geometry
+  - no three in line
+  - integer lattice
+  - computer-assisted proof
